@@ -3,8 +3,10 @@ venv/
 __pycache__/
 *.pyc
 .env
+.pytest_cache/
 chroma_db/
 .vscode/
 .DS_Storeْ
 data/cache/
 data/generate_test_output.txt
+Thumbs.db
