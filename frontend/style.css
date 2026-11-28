@@ -119,3 +119,19 @@ footer { margin-top: 32px; color: #a1aaba; text-align: center; font-size: 10px; 
 	.hint { max-width: 145px; line-height: 1.4; }
 	.send-btn { flex-shrink: 0; }
 }
+
+/* ---- additions for the live app (messages, referenced articles, server status) ---- */
+.form-msg { min-height: 20px; margin: 12px 2px 0; color: #66758c; font-size: 12px; line-height: 1.6; }
+.form-msg.error { color: #b4540a; }
+.status.offline .status-dot { background: #e5484d; box-shadow: 0 0 0 3px #e5484d1c; }
+
+.sources { margin-top: 16px; padding-top: 14px; border-top: 1px solid #e4ebfa; }
+.sources[hidden], .sources-title[hidden] { display: none; }
+.sources-title { margin-bottom: 12px; color: #4168c8; font-size: 11px; font-weight: 700; }
+.source { margin-top: 16px; padding-inline-start: 12px; border-inline-start: 3px solid var(--blue); }
+.source:first-child { margin-top: 0; }
+.source-head { font-size: 13px; font-weight: 700; }
+.source-where { margin-top: 2px; color: var(--muted); font-size: 11px; line-height: 1.6; }
+.source-text { margin-top: 6px; color: #3d4b63; font-size: 14px; line-height: 1.95; white-space: pre-wrap; }
+.source-link { display: inline-block; margin-top: 4px; color: var(--blue); font-size: 11px; }
+.source-link:focus-visible { outline: 3px solid #3569ed55; outline-offset: 2px; }

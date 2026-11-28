@@ -27,13 +27,13 @@
 		<main class="main" id="home">
 			<header class="topbar">
 				<div class="breadcrumb"><span data-i18n="workspace">مساحة العمل</span> <span aria-hidden="true">/</span> <b data-i18n="assistant">مساعد قانون العمل</b></div>
-				<div class="top-actions"><span class="status"><i class="status-dot"></i><span data-i18n="ready">المساعد جاهز</span></span><button class="language-toggle" id="language-toggle" type="button" lang="en" aria-label="Switch to English">English</button></div>
+				<div class="top-actions"><span class="status" id="server-status"><i class="status-dot"></i><span id="server-status-text" data-i18n="ready">المساعد جاهز</span></span><button class="language-toggle" id="language-toggle" type="button" lang="en" aria-label="Switch to English">English</button></div>
 			</header>
 
 			<section class="content">
 				<div class="eyebrow"><svg viewBox="0 0 24 24" fill="none"><path d="m12 3 1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8L12 3Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg><span data-i18n="eyebrow">مساعدك الذكي لقانون العمل</span></div>
 				<h1><span data-i18n="heading">افهم حقوقك في العمل،</span><br><span data-i18n="headingAccent">وابدأ بسؤالك.</span></h1>
-				<p class="intro" data-i18n="intro">اسأل عن عقد العمل، الرواتب، الإجازات أو إنهاء الخدمة. إجابات واضحة بالعربية والإنجليزية، مع مراعاة اختلاف الأنظمة حسب البلد.</p>
+				<p class="intro" data-i18n="intro">اسأل عن عقد العمل، الرواتب، الإجازات أو إنهاء الخدمة. تعتمد الإجابات على نصوص نظام العمل السعودي، مع ذكر رقم المادة.</p>
 
 				<section class="chat-card" aria-label="اسأل مساعد قانون العمل" data-i18n-aria="chatLabel">
 					<div class="card-head">
@@ -43,9 +43,10 @@
 					<form id="question-form">
 						<div class="prompt-box">
 							<textarea id="question" aria-label="سؤالك عن قانون العمل" data-i18n-aria="questionLabel" placeholder="اكتب سؤالك عن عقد العمل أو الراتب أو الإجازات..." data-i18n-placeholder="placeholder" maxlength="500"></textarea>
-							<div class="prompt-bottom"><span class="hint" data-i18n="hint">اذكر بلدك للحصول على معلومات أنسب</span><button class="send-btn" id="send" type="submit"><span data-i18n="send">اسأل عديل</span> <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div>
+							<div class="prompt-bottom"><span class="hint" data-i18n="hint">اكتب سؤالك بأسلوبك، وسنبحث في نظام العمل السعودي</span><button class="send-btn" id="send" type="submit"><span data-i18n="send">اسأل عديل</span> <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div>
 						</div>
 					</form>
+					<p class="form-msg" id="form-msg" role="status" aria-live="polite"></p>
 					<p class="suggestion-title" data-i18n="suggestionTitle">ابدأ بأحد هذه الأسئلة</p>
 					<div class="suggestions" id="topics">
 						<button class="suggestion" type="button" data-question-ar="ما حقوقي إذا لم يُدفع راتبي في موعده؟" data-question-en="What are my rights if my salary is paid late?"><span data-i18n="suggestionPay">ما حقوقي إذا تأخر راتبي؟</span></button>
@@ -53,14 +54,14 @@
 						<button class="suggestion" type="button" data-question-ar="كيف تُحتسب الإجازة السنوية؟" data-question-en="How is annual leave calculated?"><span data-i18n="suggestionLeave">كيف تُحتسب الإجازة السنوية؟</span></button>
 						<button class="suggestion" type="button" data-question-ar="ما حقوقي عند إنهاء خدمتي؟" data-question-en="What are my rights when my employment ends?"><span data-i18n="suggestionEnd">ما حقوقي عند إنهاء الخدمة؟</span></button>
 					</div>
-					<div class="answer" id="answer" role="status" aria-live="polite"><div class="answer-label"><svg viewBox="0 0 24 24" fill="none"><path d="m12 3 1.5 5.5L19 10l-5.5 1.5L12 17l-1.5-5.5L5 10l5.5-1.5L12 3Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg><span data-i18n="answerTitle">إرشادات أولية</span></div><p id="answer-text"></p></div>
+					<div class="answer" id="answer" role="status" aria-live="polite"><div class="answer-label"><svg viewBox="0 0 24 24" fill="none"><path d="m12 3 1.5 5.5L19 10l-5.5 1.5L12 17l-1.5-5.5L5 10l5.5-1.5L12 3Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg><span id="answer-title" data-i18n="answerTitle">إرشادات أولية</span></div><p id="answer-text"></p><div class="sources" id="sources" hidden><div class="sources-title" id="sources-title" data-i18n="sourcesTitle">المواد المرجعية</div><div id="source-list"></div></div></div>
 				</section>
 
 				<div class="below">
 					<article class="info-card"><span class="info-symbol"><svg viewBox="0 0 24 24" fill="none"><path d="M8 4.5h8A2.5 2.5 0 0 1 18.5 7v13l-6.5-3-6.5 3V7A2.5 2.5 0 0 1 8 4.5Z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M9 9h6m-6 3h6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></span><div><strong data-i18n="infoOneTitle">معلومات واضحة ومبسطة</strong><p data-i18n="infoOneText">افهم المصطلحات والخطوات التي يمكنك اتخاذها.</p></div></article>
 					<article class="info-card"><span class="info-symbol"><svg viewBox="0 0 24 24" fill="none"><path d="M12 21s7-3.5 7-9V5l-7-2-7 2v7c0 5.5 7 9 7 9Z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="m9 12 2 2 4-4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></span><div><strong data-i18n="infoTwoTitle">خصوصيتك وحقوقك أولاً</strong><p data-i18n="infoTwoText">إرشاد عام يساعدك على معرفة ما ينبغي التحقق منه.</p></div></article>
 				</div>
-				<footer data-i18n="disclaimer">معلومات توعوية عامة وليست استشارة قانونية. تختلف قوانين العمل حسب البلد؛ تحقّق من الجهة الرسمية أو مختص قانوني.</footer>
+				<footer data-i18n="disclaimer">معلومات توعوية عامة وليست استشارة قانونية. تعتمد الإجابات على نظام العمل السعودي؛ ارجع إلى النص الرسمي أو إلى مختص قانوني.</footer>
 			</section>
 		</main>
 	</div>
