@@ -44,24 +44,44 @@ def get_provider():
 
 def call_ollama(system, user):
     base = os.getenv("OLLAMA_URL", "http://localhost:11434").rstrip("/")
-    model = os.getenv("OLLAMA_MODEL", "qwen2.5:7b")
+    model = os.getenv("OLLAMA_MODEL", "qwen3.5:9b")
+    num_ctx = int(os.getenv("OLLAMA_NUM_CTX", "8192"))
     payload = {
         "model": model,
         "stream": False,
         "messages": [{"role": "system", "content": system}, {"role": "user", "content": user}],
-        # num_ctx: room for the prompt + articles (the default window can be too small)
-        "options": {"temperature": 0.2, "num_ctx": 8192},
+        # num_ctx: room for the prompt + articles. Lower it (e.g. 6144) if `ollama ps`
+        # shows the model spilling over to the CPU.
+        "options": {"temperature": 0.2, "num_ctx": num_ctx},
     }
+
+    # Qwen3.5 can "think" before answering, which only makes this task slower.
+    # OLLAMA_THINK=false (default) turns it off; "true" turns it on;
+    # set it to an empty value to send nothing (for models without a thinking mode).
+    think = os.getenv("OLLAMA_THINK", "false").strip().lower()
+    if think in ("true", "false"):
+        payload["think"] = think == "true"
+
     try:
-        response = requests.post(f"{base}/api/chat", json=payload, timeout=180)
+        response = requests.post(f"{base}/api/chat", json=payload, timeout=300)
     except requests.exceptions.ConnectionError:
         raise RuntimeError(f"Can't reach Ollama at {base}. Start the Ollama app (or run: ollama serve).")
     except requests.exceptions.Timeout:
         raise RuntimeError("Ollama took too long to answer (the first request loads the model; try again).")
+
     if response.status_code == 404:
         raise RuntimeError(f"Model '{model}' is not installed. Run: ollama pull {model}")
-    response.raise_for_status()
-    return response.json()["message"]["content"]
+    if response.status_code >= 400:
+        try:
+            detail = response.json().get("error", "")
+        except ValueError:
+            detail = ""
+        raise RuntimeError(f"Ollama error {response.status_code}: {detail}")
+
+    content = response.json()["message"]["content"]
+    if not content.strip():
+        raise RuntimeError("Ollama returned an empty answer. Try OLLAMA_THINK=false in .env.")
+    return content
 
 
 def call_gemini(system, user):
